@@ -1,0 +1,36 @@
+# ArchIdle configuration. Restart ArchIdle after editing.
+
+[idle]
+# Minutes without keyboard or mouse input before the screensaver activates.
+timeout_minutes = 30
+
+[browser_protection]
+# Master switch. false ignores every browser switch below.
+enabled = true
+# How often (seconds) to ask the compositor about fullscreen windows while you
+# are idle. This is separate from idle detection, which is event-driven.
+check_interval_seconds = 10
+
+# Each switch: true = a fullscreen window of this browser (on ANY workspace)
+# prevents the screensaver.
+firefox = true
+chrome = true
+librewolf = true
+opera = true
+edge = true
+brave = true
+chromium = true
+tor_browser = true
+
+[animation]
+# Number of particles per monitor (1-1000).
+particle_count = 90
+# Average speed in pixels per second (1-1000).
+speed = 35.0
+# Particles closer than this many pixels are joined by a faint line (0 = off).
+link_distance = 120.0
+# Particle radius in pixels (0.5-20).
+particle_size = 2.2
+# Colours as "#RRGGBB".
+background_color = "#05070d"
+particle_colors = ["#7aa2f7", "#bb9af7", "#7dcfff", "#c0caf5"]
