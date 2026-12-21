@@ -5,7 +5,7 @@ written in Rust. It shows floating particles on every monitor after a period
 without keyboard or mouse input. It is **not** a screen locker.
 
 The screensaver has a **Simplistic and Minimal Neural Design**.
-It uses about 56 MB of RAM in testing.
+It uses about 56 MB of RAM in testing. It is completely customisable through the config file, ranging from background color to the color of the dots and lines.
 ![archidle-animation.gif](https://github.com/user-attachments/assets/563337cd-c804-4eb8-91f8-37af6a63b481)
 
 **Compositors:** Hyprland, Niri, Sway. There is no X11 fallback.
