@@ -4,6 +4,9 @@ A native, Wayland-only animated screensaver for Arch Linux and derivatives,
 written in Rust. It shows floating particles on every monitor after a period
 without keyboard or mouse input. It is **not** a screen locker.
 
+The screensaver has a **Simplistic and Minimal Neural Design**.
+It uses about 56 MB of RAM in testing.
+
 **Compositors:** Hyprland, Niri, Sway. There is no X11 fallback.
 
 ## How it works
@@ -38,8 +41,17 @@ Niri started through `niri-session` normally needs no extra line.
 sudo pacman -S --needed base-devel rust gtk4 gtk4-layer-shell cairo wayland
 cargo build --release
 install -Dm755 target/release/archidle ~/.local/bin/archidle
-~/.local/bin/archidle      # run manually
 ```
+
+## Manual Start
+
+Run ArchIdle from a terminal inside your compositor session:
+
+```sh
+~/.local/bin/archidle
+```
+
+Press Ctrl+C to stop it.
 
 ## Configuration
 
