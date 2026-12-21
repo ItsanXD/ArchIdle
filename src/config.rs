@@ -84,7 +84,7 @@ impl Default for Animation {
             speed: 35.0,
             link_distance: 120.0,
             particle_size: 2.2,
-            background_color: "#05070d".into(),
+            background_color: "#000000".into(),
             particle_colors: ["#7aa2f7", "#bb9af7", "#7dcfff", "#c0caf5"]
                 .map(String::from)
                 .to_vec(),

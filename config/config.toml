@@ -32,5 +32,5 @@ link_distance = 120.0
 # Particle radius in pixels (0.5-20).
 particle_size = 2.2
 # Colours as "#RRGGBB".
-background_color = "#05070d"
+background_color = "#000000"
 particle_colors = ["#7aa2f7", "#bb9af7", "#7dcfff", "#c0caf5"]
