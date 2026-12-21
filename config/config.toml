@@ -31,6 +31,9 @@ speed = 35.0
 link_distance = 120.0
 # Particle radius in pixels (0.5-20).
 particle_size = 2.2
+# Animation frames per second (1-240). Lower values use less CPU and power;
+# movement speed stays the same. Missing from older configs? Defaults to 60.
+fps = 60
 # Colours as "#RRGGBB".
 background_color = "#000000"
 particle_colors = ["#7aa2f7", "#bb9af7", "#7dcfff", "#c0caf5"]

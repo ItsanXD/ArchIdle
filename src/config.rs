@@ -73,6 +73,7 @@ pub struct Animation {
     pub speed: f64,
     pub link_distance: f64,
     pub particle_size: f64,
+    pub fps: u32,
     pub background_color: String,
     pub particle_colors: Vec<String>,
 }
@@ -84,6 +85,7 @@ impl Default for Animation {
             speed: 35.0,
             link_distance: 120.0,
             particle_size: 2.2,
+            fps: 60,
             background_color: "#000000".into(),
             particle_colors: ["#7aa2f7", "#bb9af7", "#7dcfff", "#c0caf5"]
                 .map(String::from)
@@ -153,6 +155,9 @@ impl Config {
         }
         if !(0.5..=20.0).contains(&a.particle_size) {
             bail!("animation.particle_size must be between 0.5 and 20");
+        }
+        if !(1..=240).contains(&a.fps) {
+            bail!("animation.fps must be between 1 and 240");
         }
         if a.particle_colors.is_empty() {
             bail!("animation.particle_colors must not be empty");

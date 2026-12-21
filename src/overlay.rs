@@ -77,9 +77,11 @@ impl Overlays {
         for o in &self.0.borrow().overlays {
             o.window.present();
         }
+        let fps = f64::from(self.0.borrow().cfg.fps.max(1));
+        let interval = Duration::from_millis(((1000.0 / fps).round() as u64).max(1));
         let weak = Rc::downgrade(&self.0);
         let mut last = Instant::now();
-        let timer = glib::timeout_add_local(Duration::from_millis(16), move || {
+        let timer = glib::timeout_add_local(interval, move || {
             let Some(inner) = weak.upgrade() else {
                 return ControlFlow::Break;
             };

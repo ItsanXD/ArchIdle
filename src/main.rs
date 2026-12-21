@@ -10,7 +10,13 @@ use browser::Compositor;
 use config::{BrowserProtection, Config};
 use idle::IdleEvent;
 use overlay::Overlays;
-use std::{cell::Cell, process::ExitCode, rc::Rc};
+use std::{
+    cell::Cell,
+    os::linux::net::SocketAddrExt,
+    os::unix::net::{SocketAddr, UnixListener},
+    process::ExitCode,
+    rc::Rc,
+};
 
 fn main() -> ExitCode {
     match run() {
@@ -22,7 +28,22 @@ fn main() -> ExitCode {
     }
 }
 
+/// Holds an abstract Unix socket named after this user's runtime directory.
+/// The kernel releases it when the process exits, so it is never left stale.
+fn single_instance() -> Result<UnixListener> {
+    let dir = std::env::var("XDG_RUNTIME_DIR").unwrap_or_default();
+    let addr = SocketAddr::from_abstract_name(format!("archidle:{dir}").as_bytes())?;
+    match UnixListener::bind_addr(&addr) {
+        Ok(listener) => Ok(listener),
+        Err(e) if e.kind() == std::io::ErrorKind::AddrInUse => {
+            anyhow::bail!("another ArchIdle instance is already running")
+        }
+        Err(e) => Err(e).context("cannot create the single-instance lock"),
+    }
+}
+
 fn run() -> Result<()> {
+    let _lock = single_instance()?;
     let compositor = Compositor::detect()?;
     let config = Config::load()?;
 
