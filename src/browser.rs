@@ -10,23 +10,55 @@ pub enum Compositor {
     Hyprland,
     Niri,
     Sway,
+    River,
+    Wayfire,
+    KWin,
+    Labwc,
+    Mango,
+    Jay,
+    Qtile,
 }
 
 impl Compositor {
     pub fn detect() -> Result<Self> {
         let set = |name: &str| std::env::var_os(name).is_some_and(|v| !v.is_empty());
+        let desktop = std::env::var("XDG_CURRENT_DESKTOP")
+            .unwrap_or_default()
+            .to_lowercase();
+        let is = |name: &str| desktop.split(':').any(|d| d == name);
         if set("HYPRLAND_INSTANCE_SIGNATURE") {
             Ok(Self::Hyprland)
         } else if set("NIRI_SOCKET") {
             Ok(Self::Niri)
         } else if set("SWAYSOCK") {
             Ok(Self::Sway)
+        } else if set("WAYFIRE_SOCKET") || is("wayfire") {
+            Ok(Self::Wayfire)
+        } else if is("river") {
+            Ok(Self::River)
+        } else if is("kde") {
+            Ok(Self::KWin)
+        } else if set("LABWC_PID") || is("labwc") {
+            Ok(Self::Labwc)
+        } else if is("mango") {
+            Ok(Self::Mango)
+        } else if is("jay") {
+            Ok(Self::Jay)
+        } else if is("qtile") {
+            Ok(Self::Qtile)
         } else {
             bail!(
-                "unsupported or undetected compositor: none of HYPRLAND_INSTANCE_SIGNATURE, \
-                 NIRI_SOCKET or SWAYSOCK is set (supported: Hyprland, Niri, Sway)"
+                "unsupported or undetected compositor (supported: Hyprland, Niri, Sway, \
+                 River, Wayfire, KWin, Labwc, Mango, Jay, Qtile). If yours is listed, set XDG_CURRENT_DESKTOP"
             )
         }
+    }
+}
+
+impl Compositor {
+    /// KWin offers no window list that ArchIdle can read.
+    pub fn can_inspect_windows(self) -> bool {
+        self != Self::KWin
     }
 }
 
@@ -92,6 +124,15 @@ fn query(program: &str, args: &[&str]) -> Result<Value> {
 /// True if an enabled browser has a fullscreen window on any workspace.
 pub fn fullscreen_browser(compositor: Compositor, cfg: &BrowserProtection) -> Result<bool> {
     match compositor {
+        Compositor::River
+        | Compositor::Wayfire
+        | Compositor::Labwc
+        | Compositor::Mango
+        | Compositor::Jay
+        | Compositor::Qtile => Ok(crate::toplevel::windows()?
+            .iter()
+            .any(|(id, fullscreen)| *fullscreen && is_protected_app(cfg, id))),
+        Compositor::KWin => Ok(false),
         Compositor::Hyprland => hyprland(&query("hyprctl", &["-j", "clients"])?, cfg),
         Compositor::Sway => Ok(sway(&query("swaymsg", &["-t", "get_tree", "-r"])?, cfg, false)),
         Compositor::Niri => {

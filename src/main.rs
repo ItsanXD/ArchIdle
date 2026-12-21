@@ -3,6 +3,7 @@ mod browser;
 mod config;
 mod idle;
 mod overlay;
+mod toplevel;
 
 use anyhow::{anyhow, Context, Result};
 use browser::Compositor;
@@ -43,6 +44,10 @@ fn run() -> Result<()> {
         "archidle: running on {compositor:?}, timeout {} min",
         config.idle.timeout_minutes
     );
+
+    if !compositor.can_inspect_windows() && config.browser_protection.enabled {
+        eprintln!("archidle: warning: browser protection is not available on KWin");
+    }
 
     let main_loop = glib::MainLoop::new(None, false);
     let quit = main_loop.clone();
@@ -91,7 +96,7 @@ async fn activate(
     generation: Rc<Cell<u64>>,
 ) {
     let mine = generation.get();
-    while protection.enabled {
+    while protection.enabled && compositor.can_inspect_windows() {
         let cfg = protection.clone();
         // IPC runs on a worker thread so the GTK thread never blocks.
         let result = gtk4::gio::spawn_blocking(move || {
