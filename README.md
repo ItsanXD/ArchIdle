@@ -74,6 +74,9 @@ systemctl --user disable --now archidle
 
 ## Limitations
 
+- **systemd is required for the included autostart setup.** It will not work on
+  non-systemd distributions such as Artix. ArchIdle itself does not depend on
+  systemd and should run when started from your compositor config (untested).
 - **Niri:** if the IPC output has no `is_fullscreen` field, ArchIdle treats a
   browser window as large as its output as fullscreen. A maximized window that
   fills the whole output also matches. If neither method is possible, the
